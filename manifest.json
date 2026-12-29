@@ -1,0 +1,12 @@
+{
+    "id": "3d6f1c52-8a0e-4b57-a9c4-6e1b0f7d2a94",
+    "authors": [
+        "RR-NZ",
+        "Greelan"
+    ],
+    "origin": "https://github.com/RR-NZ/AMPTemplates.git",
+    "url": "https://github.com/RR-NZ/AMPTemplates/tree/rust-ferrite",
+    "imagefile": "",
+    "prefix": "RR-NZ",
+    "repotype": "AppTemplates"
+}

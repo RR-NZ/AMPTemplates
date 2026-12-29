@@ -24,7 +24,7 @@
         "UpdateSourcePlatform": "Linux",
         "UpdateSource": "Executable",
         "UpdateSourceData": "/bin/bash",
-        "UpdateSourceArgs": "-c \"cd ./rust/258550 && rm -rf carbon carbon.sh libdoorstop.so >/dev/null 2>&1\"",
+        "UpdateSourceArgs": "-c \"cd ./rust/258550 && rm -rf carbon carbon.sh libdoorstop.so preload/Carbon.Ferrite.dll local/preload >/dev/null 2>&1\"",
         "UpdateSourceConditionSetting": "ModLoader",
         "UpdateSourceConditionValue": "umod",
         "SkipOnFailure": true
@@ -34,7 +34,7 @@
         "UpdateSourcePlatform": "Windows",
         "UpdateSource": "Executable",
         "UpdateSourceData": "cmd.exe",
-        "UpdateSourceArgs": "/C cd rust\\258550 && del /Q /F doorstop_config.ini winhttp.dll > NUL 2>&1 && rd /S /Q carbon > NUL 2>&1",
+        "UpdateSourceArgs": "/C if exist rust\\258550 (cd rust\\258550 && (del /Q /F doorstop_config.ini winhttp.dll preload\\Carbon.Ferrite.dll & rd /S /Q carbon & rd /S /Q local\\preload) > NUL 2>&1)",
         "UpdateSourceConditionSetting": "ModLoader",
         "UpdateSourceConditionValue": "umod",
         "SkipOnFailure": true
@@ -44,7 +44,7 @@
         "UpdateSourcePlatform": "Linux",
         "UpdateSource": "Executable",
         "UpdateSourceData": "/bin/bash",
-        "UpdateSourceArgs": "-c \"cd ./rust/258550 && rm -rf carbon carbon.sh libdoorstop.so >/dev/null 2>&1\"",
+        "UpdateSourceArgs": "-c \"cd ./rust/258550 && rm -rf carbon carbon.sh libdoorstop.so preload/Carbon.Ferrite.dll local/preload >/dev/null 2>&1\"",
         "UpdateSourceConditionSetting": "ModLoader",
         "UpdateSourceConditionValue": "none",
         "SkipOnFailure": true
@@ -54,7 +54,7 @@
         "UpdateSourcePlatform": "Windows",
         "UpdateSource": "Executable",
         "UpdateSourceData": "cmd.exe",
-        "UpdateSourceArgs": "/C cd rust\\258550 && del /Q /F doorstop_config.ini winhttp.dll > NUL 2>&1 && rd /S /Q carbon > NUL 2>&1",
+        "UpdateSourceArgs": "/C if exist rust\\258550 (cd rust\\258550 && (del /Q /F doorstop_config.ini winhttp.dll preload\\Carbon.Ferrite.dll & rd /S /Q carbon & rd /S /Q local\\preload) > NUL 2>&1)",
         "UpdateSourceConditionSetting": "ModLoader",
         "UpdateSourceConditionValue": "none",
         "SkipOnFailure": true
@@ -64,7 +64,7 @@
         "UpdateSourcePlatform": "Linux",
         "UpdateSource": "Executable",
         "UpdateSourceData": "/bin/bash",
-        "UpdateSourceArgs": "-c \"cd ./rust/258550 && rm -rf oxide Oxide.Compiler compiler*.log RustDedicated_Data/Managed/Oxide* >/dev/null 2>&1\"",
+        "UpdateSourceArgs": "-c \"cd ./rust/258550 && { if [ -f preload/Oxide.Rust.Bootstrap.dll ]; then rm -f preload/Oxide.Rust.Bootstrap.dll bin/Assembly-CSharp.dll bin/Facepunch.Console.dll bin/Facepunch.Network.dll bin/Facepunch.Rcon.dll bin/Facepunch.Sqlite.dll bin/Facepunch.UnityEngine.dll bin/Rust.Clans.Local.dll steamapps/appmanifest_258550.acf; fi; rm -rf oxide Oxide.Compiler compiler*.log RustDedicated_Data/Managed/Oxide* >/dev/null 2>&1; }\"",
         "UpdateSourceConditionSetting": "ModLoader",
         "UpdateSourceConditionValue": "carbon",
         "SkipOnFailure": true
@@ -74,7 +74,7 @@
         "UpdateSourcePlatform": "Windows",
         "UpdateSource": "Executable",
         "UpdateSourceData": "cmd.exe",
-        "UpdateSourceArgs": "/C cd rust\\258550 && del /Q /F Oxide.Compiler.exe compiler*.log RustDedicated_Data\\Managed\\Oxide* > NUL 2>&1 && rd /S /Q oxide > NUL 2>&1",
+        "UpdateSourceArgs": "/C if exist rust\\258550 (cd rust\\258550 && ((if exist preload\\Oxide.Rust.Bootstrap.dll del /Q /F preload\\Oxide.Rust.Bootstrap.dll bin\\Assembly-CSharp.dll bin\\Facepunch.Console.dll bin\\Facepunch.Network.dll bin\\Facepunch.Rcon.dll bin\\Facepunch.Sqlite.dll bin\\Facepunch.UnityEngine.dll bin\\Rust.Clans.Local.dll steamapps\\appmanifest_258550.acf) & del /Q /F Oxide.Compiler.exe compiler*.log RustDedicated_Data\\Managed\\Oxide* & rd /S /Q oxide) > NUL 2>&1)",
         "UpdateSourceConditionSetting": "ModLoader",
         "UpdateSourceConditionValue": "carbon",
         "SkipOnFailure": true
@@ -84,7 +84,7 @@
         "UpdateSourcePlatform": "Linux",
         "UpdateSource": "Executable",
         "UpdateSourceData": "/bin/bash",
-        "UpdateSourceArgs": "-c \"cd ./rust/258550 && rm -rf oxide Oxide.Compiler compiler*.log RustDedicated_Data/Managed/Oxide* >/dev/null 2>&1\"",
+        "UpdateSourceArgs": "-c \"cd ./rust/258550 && { if [ -f preload/Oxide.Rust.Bootstrap.dll ]; then rm -f preload/Oxide.Rust.Bootstrap.dll bin/Assembly-CSharp.dll bin/Facepunch.Console.dll bin/Facepunch.Network.dll bin/Facepunch.Rcon.dll bin/Facepunch.Sqlite.dll bin/Facepunch.UnityEngine.dll bin/Rust.Clans.Local.dll steamapps/appmanifest_258550.acf; fi; rm -rf oxide Oxide.Compiler compiler*.log RustDedicated_Data/Managed/Oxide* >/dev/null 2>&1; }\"",
         "UpdateSourceConditionSetting": "ModLoader",
         "UpdateSourceConditionValue": "none",
         "SkipOnFailure": true
@@ -94,10 +94,26 @@
         "UpdateSourcePlatform": "Windows",
         "UpdateSource": "Executable",
         "UpdateSourceData": "cmd.exe",
-        "UpdateSourceArgs": "/C cd rust\\258550 && del /Q /F Oxide.Compiler.exe compiler*.log RustDedicated_Data\\Managed\\Oxide* > NUL 2>&1 && rd /S /Q oxide > NUL 2>&1",
+        "UpdateSourceArgs": "/C if exist rust\\258550 (cd rust\\258550 && ((if exist preload\\Oxide.Rust.Bootstrap.dll del /Q /F preload\\Oxide.Rust.Bootstrap.dll bin\\Assembly-CSharp.dll bin\\Facepunch.Console.dll bin\\Facepunch.Network.dll bin\\Facepunch.Rcon.dll bin\\Facepunch.Sqlite.dll bin\\Facepunch.UnityEngine.dll bin\\Rust.Clans.Local.dll steamapps\\appmanifest_258550.acf) & del /Q /F Oxide.Compiler.exe compiler*.log RustDedicated_Data\\Managed\\Oxide* & rd /S /Q oxide) > NUL 2>&1)",
         "UpdateSourceConditionSetting": "ModLoader",
         "UpdateSourceConditionValue": "none",
         "SkipOnFailure": true
+    },
+    {
+        "UpdateStageName": "Switch Engine",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"cd ./rust/258550 2>/dev/null || exit 0; case \\\"{{ServerBranch}}\\\" in new-engine*) want=ferrite;; *) want=unity;; esac; have=$(cat .amp-engine 2>/dev/null); echo $want > .amp-engine; if [ -z \\\"$have\\\" ]; then if [ -f bin/Assembly-CSharp.dll ]; then have=ferrite; elif [ -d RustDedicated_Data ]; then have=unity; else exit 0; fi; fi; [ $have = $want ] && exit 0; echo \\\"Switching engine from $have to $want: removing old engine files (server, plugins, configs and data are kept)\\\"; rm -rf RustDedicated RustDedicated_Data bin local/preload preload/Carbon.Ferrite.dll preload/Oxide.Rust.Bootstrap.dll carbon.sh carbon/managed carbon/native carbon/tools oxide/.oxide steamapps/downloading steamapps/appmanifest_258550.acf && find . -maxdepth 1 -type f -name \\\"*.so\\\" -delete\"",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Switch Engine",
+        "UpdateSourcePlatform": "Windows",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "powershell.exe",
+        "UpdateSourceArgs": "-NoProfile -Command \"if (-not (Test-Path 'rust/258550')) { exit 0 }; Set-Location 'rust/258550'; $want = if ('{{ServerBranch}}' -like 'new-engine*') { 'ferrite' } else { 'unity' }; $have = if (Test-Path '.amp-engine') { (Get-Content '.amp-engine' -TotalCount 1).Trim() } elseif (Test-Path 'bin/Assembly-CSharp.dll') { 'ferrite' } elseif (Test-Path 'RustDedicated_Data') { 'unity' } else { $want }; Set-Content '.amp-engine' $want; if ($have -eq $want) { exit 0 }; Write-Output ('Switching engine from ' + $have + ' to ' + $want + ': removing old engine files (server, plugins, configs and data are kept)'); $old = 'RustDedicated.exe','RustDedicated_Data','bin','MonoBleedingEdge','UnityPlayer.dll','winhttp.dll','doorstop_config.ini','local/preload','preload/Carbon.Ferrite.dll','preload/Oxide.Rust.Bootstrap.dll','carbon/managed','carbon/native','carbon/tools','oxide/.oxide','steamapps/downloading','steamapps/appmanifest_258550.acf' | Where-Object { Test-Path $_ }; if ($old) { Remove-Item -Recurse -Force -ErrorAction Stop $old }\"",
+        "SkipOnFailure": false
     },
     {
         "UpdateStageName": "Rust Download",
@@ -113,7 +129,7 @@
         "UpdateSourcePlatform": "Linux",
         "UpdateSource": "Executable",
         "UpdateSourceData": "/bin/bash",
-        "UpdateSourceArgs": "-c \"CarbonBuild=\\\"{{CarbonBuild}}\\\"; cd rust/258550; case $CarbonBuild in production_build) CarbonDownload=\\\"Carbon.Linux.Release.tar.gz\\\";; *) CarbonDownload=\\\"Carbon.Linux.Debug.tar.gz\\\";; esac && wget -qO carbon.tar.gz https://github.com/CarbonCommunity/Carbon/releases/download/$CarbonBuild/$CarbonDownload && tar -xzf carbon.tar.gz >/dev/null 2>&1 && rm -f carbon.tar.gz >/dev/null 2>&1\"",
+        "UpdateSourceArgs": "-c \"cd ./rust/258550 || exit 1; branch=\\\"{{ServerBranch}}\\\"; build=\\\"{{CarbonBuild}}\\\"; if [ -f bin/Assembly-CSharp.dll ]; then engine=ferrite; else engine=unity; fi; case $engine in ferrite) case \\\"$build\\\" in *_ferrite_build) ;; *) case \\\"$branch\\\" in new-engine-staging) build=staging_ferrite_build;; new-engine-release) build=release_ferrite_build;; *) build=production_ferrite_build;; esac;; esac;; *) case \\\"$build\\\" in *_ferrite_build) build=production_build;; esac;; esac; case \\\"$build\\\" in *_ferrite_build) files=\\\"Carbon.Linux.Release.Ferrite.tar.gz Carbon.Linux.Debug.Ferrite.tar.gz\\\";; production_build) files=\\\"Carbon.Linux.Release.tar.gz\\\";; *) files=\\\"Carbon.Linux.Debug.tar.gz\\\";; esac; for f in $files; do if wget -qO carbon.tar.gz \\\"https://github.com/CarbonCommunity/Carbon/releases/download/$build/$f\\\" && tar -xzf carbon.tar.gz; then rm -f carbon.tar.gz; echo \\\"Installed Carbon $build ($f)\\\"; exit 0; fi; done; rm -f carbon.tar.gz; echo \\\"Carbon was NOT installed: no usable $build download for branch $branch\\\"; exit 1\"",
         "UpdateSourceConditionSetting": "ModLoader",
         "UpdateSourceConditionValue": "carbon",
         "SkipOnFailure": true
@@ -123,7 +139,7 @@
         "UpdateSourcePlatform": "Windows",
         "UpdateSource": "Executable",
         "UpdateSourceData": "powershell.exe",
-        "UpdateSourceArgs": "-NoProfile -Command \"$ProgressPreference='SilentlyContinue'; [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; $CarbonBuild='{{CarbonBuild}}'; Set-Location -Path 'rust/258550'; $CarbonDownload = switch ($CarbonBuild) { 'production_build' { 'Carbon.Windows.Release.zip' } default { 'Carbon.Windows.Debug.zip' } }; Invoke-WebRequest -UseBasicParsing -Uri https://github.com/CarbonCommunity/Carbon/releases/download/$CarbonBuild/$CarbonDownload -OutFile 'carbon.zip'; if ($?) { Expand-Archive -Path \\\"carbon.zip\\\" -DestinationPath \\\".\\\" -Force *> $null; if (Test-Path carbon.zip) { Remove-Item carbon.zip -Force -ErrorAction SilentlyContinue *> $null } }\"",
+        "UpdateSourceArgs": "-NoProfile -Command \"$ProgressPreference='SilentlyContinue'; [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; Set-Location 'rust/258550' -ErrorAction Stop; $branch='{{ServerBranch}}'; $build='{{CarbonBuild}}'; if (Test-Path 'bin/Assembly-CSharp.dll') { if ($build -notlike '*_ferrite_build') { $build = switch ($branch) { 'new-engine-staging' { 'staging_ferrite_build' } 'new-engine-release' { 'release_ferrite_build' } default { 'production_ferrite_build' } } } } elseif ($build -like '*_ferrite_build') { $build = 'production_build' }; $files = if ($build -like '*_ferrite_build') { 'Carbon.Windows.Release.Ferrite.zip','Carbon.Windows.Debug.Ferrite.zip' } elseif ($build -eq 'production_build') { 'Carbon.Windows.Release.zip' } else { 'Carbon.Windows.Debug.zip' }; foreach ($f in $files) { try { Invoke-WebRequest -UseBasicParsing -ErrorAction Stop -Uri ('https://github.com/CarbonCommunity/Carbon/releases/download/' + $build + '/' + $f) -OutFile 'carbon.zip'; Expand-Archive -Path 'carbon.zip' -DestinationPath '.' -Force -ErrorAction Stop; Remove-Item 'carbon.zip' -Force; Write-Output ('Installed Carbon ' + $build + ' (' + $f + ')'); exit 0 } catch { Remove-Item 'carbon.zip' -Force -ErrorAction SilentlyContinue } }; Write-Output ('Carbon was NOT installed: no usable ' + $build + ' download for branch ' + $branch); exit 1\"",
         "UpdateSourceConditionSetting": "ModLoader",
         "UpdateSourceConditionValue": "carbon",
         "SkipOnFailure": true
@@ -131,29 +147,21 @@
     {
         "UpdateStageName": "uMod Download",
         "UpdateSourcePlatform": "Windows",
-        "UpdateSource": "GithubRelease",
-        "UpdateSourceArgs": "OxideMod/Oxide.Rust",
-        "UpdateSourceData": "Oxide.Rust.zip",
-        "UpdateSourceTarget": "{{$FullBaseDir}}",
-        "UnzipUpdateSource": true,
-        "OverwriteExistingFiles": true,
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "powershell.exe",
+        "UpdateSourceArgs": "-NoProfile -Command \"$ProgressPreference='SilentlyContinue'; [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; Set-Location 'rust/258550' -ErrorAction Stop; $url = switch ('{{ServerBranch}}') { 'new-engine' { 'https://downloads.oxidemod.com/artifacts/Oxide.Rust/ferrite/Oxide.Rust.zip' } 'new-engine-release' { 'https://downloads.oxidemod.com/artifacts/Oxide.Rust/ferrite-release/Oxide.Rust.zip' } 'new-engine-staging' { 'https://downloads.oxidemod.com/artifacts/Oxide.Rust/ferrite-staging/Oxide.Rust.zip' } default { 'https://github.com/OxideMod/Oxide.Rust/releases/latest/download/Oxide.Rust.zip' } }; try { Invoke-WebRequest -UseBasicParsing -ErrorAction Stop -Uri $url -OutFile 'oxide.zip'; Expand-Archive -Path 'oxide.zip' -DestinationPath '.' -Force -ErrorAction Stop; Remove-Item 'oxide.zip' -Force; Write-Output ('Installed uMod/Oxide from ' + $url) } catch { Remove-Item 'oxide.zip' -Force -ErrorAction SilentlyContinue; Write-Output ('uMod/Oxide was NOT installed: could not use ' + $url); exit 1 }\"",
         "UpdateSourceConditionSetting": "ModLoader",
         "UpdateSourceConditionValue": "umod",
-        "DeleteAfterExtract": true,
         "SkipOnFailure": true
     },
     {
         "UpdateStageName": "uMod Download",
         "UpdateSourcePlatform": "Linux",
-        "UpdateSource": "GithubRelease",
-        "UpdateSourceArgs": "OxideMod/Oxide.Rust",
-        "UpdateSourceData": "Oxide.Rust-linux.zip",
-        "UpdateSourceTarget": "{{$FullBaseDir}}",
-        "UnzipUpdateSource": true,
-        "OverwriteExistingFiles": true,
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"cd ./rust/258550 || exit 1; case \\\"{{ServerBranch}}\\\" in new-engine) url=https://downloads.oxidemod.com/artifacts/Oxide.Rust/ferrite/Oxide.Rust-linux.zip;; new-engine-*) b=\\\"{{ServerBranch}}\\\"; url=https://downloads.oxidemod.com/artifacts/Oxide.Rust/ferrite-${b#new-engine-}/Oxide.Rust-linux.zip;; *) url=https://github.com/OxideMod/Oxide.Rust/releases/latest/download/Oxide.Rust-linux.zip;; esac; if wget -qO oxide.zip \\\"$url\\\" && { if command -v unzip >/dev/null; then unzip -oq oxide.zip; else python3 -m zipfile -e oxide.zip .; fi; }; then rm -f oxide.zip; echo \\\"Installed uMod/Oxide from $url\\\"; else rm -f oxide.zip; echo \\\"uMod/Oxide was NOT installed: could not use $url\\\"; exit 1; fi\"",
         "UpdateSourceConditionSetting": "ModLoader",
         "UpdateSourceConditionValue": "umod",
-        "DeleteAfterExtract": true,
         "SkipOnFailure": true
     }
 ]
