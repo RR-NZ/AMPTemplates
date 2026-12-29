@@ -290,6 +290,21 @@
         }
     },
     {
+        "DisplayName": "Disable EAC",
+        "Category": "Rust:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "If set, the server runs without Easy Anti-Cheat (EAC), for all players. Needed for Rust's Linux client to join. Only use this on a private or whitelisted server. Checked on the new-engine (Ferrite) branch only. Restart the server after changing this",
+        "Keywords": "anticheat,eac,easyanticheat,insecure,linux",
+        "FieldName": "DisableEAC",
+        "InputType": "checkbox",
+        "ParamFieldName": "DisableEAC",
+        "DefaultValue": "",
+        "EnumValues": {
+            "False": "",
+            "True": "-insecure "
+        }
+    },
+    {
         "DisplayName": "Server/RCON IP Binding",
         "Category": "Rust:stadia_controller",
         "Subcategory": "Server:dns:1",
